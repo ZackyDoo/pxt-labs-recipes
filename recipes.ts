@@ -284,10 +284,14 @@ namespace labs {
     //% sprite.shadow=variables_get base.defl=20 base.min=0 base.max=100
     export function catchChance(sprite: Sprite, base: number): number {
         const a = actor(sprite);
-        if (a.health <= 0) return 0;
-        if (a.health <= 1) return 100;
+        return catchPercent(a.health, a.maximum, base);
+    }
+
+    export function catchPercent(hp: number, maximum: number, base: number): number {
+        if (hp <= 0) return 0;
+        if (hp <= 1) return 100;
         const start = Math.min(100, Math.max(0, Math.floor(base)));
-        return Math.floor(start + (100 - start) * (a.maximum - a.health) / (a.maximum - 1));
+        return Math.floor(start + (100 - start) * (maximum - hp) / (maximum - 1));
     }
 
     /** Fire beats leaf, leaf beats water, and water beats fire. Strong hits double damage. Weak hits halve it, rounding up. Matching elements deal normal damage. */

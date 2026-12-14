@@ -226,3 +226,32 @@ Each separate painted shape becomes a sprite of this kind, at its place in the p
 - **heal by** restores up to that limit, including from zero, and reports how much was restored. It preserves the damage cooldown.
 - **catch chance** returns zero for a defeated sprite. For a living sprite it rises from the selected base percentage at full health to 100 at one health. Compare a random integer from 1 through 100 with this value using less than or equal.
 - **element power** doubles strong hits and halves weak ones, rounding up. Fire beats leaf, leaf beats water, and water beats fire. Matching elements deal normal damage. Feed the result into damage to apply it.
+
+## Creature RPG
+
+These blocks come with the main extension. The [small meadow example](examples/creature-demo.ts) shows a complete setup. Start in a new Arcade project with Labs installed. You can build the game from the toolbox or paste the example into JavaScript and switch to Blocks.
+
+### Setup
+
+- **Creature** combines a name, picture, element, move and power. Pictures around 20 × 20 pixels and names up to seven characters fit best. Use **add starter** once for each choice.
+- **Party HP** sets each companion's maximum health, berry supply, healing per berry and chime supply. At camp, **rest and refill** restores the party and both supplies.
+- **Set background** supplies optional 160 × 120 artwork for starter selection, battle and victory. Leave the title empty when the artwork includes the title.
+- **Start adventure** goes last in on start, after at least one starter. It draws the menus, creates a scout and listens to the arrows, A and B in this scene. The camp coordinates set the starting position. Put camp on clear ground. Installing the extension alone does not start a game or register these controls.
+
+### Map
+
+- **Field wall** marks an impassable rectangle for the scout's center. Coordinates use pixels from the top left. Keep the scout out of the top 14 and bottom 19 pixels where the interface appears.
+- **On A in** marks a sparkling rectangle. Put this block in on start and place the interaction inside. The first matching rectangle handles A.
+- **Show field goal** changes the short objective above the map. **Field message** shows two lines of up to 24 characters. Press A or B to continue.
+
+### Encounters
+
+- **Meet wild** sets opponent health, incoming damage and the initial catch percentage. A hit leaves at least one HP. At one HP a chime always succeeds. A party holds two creatures. Use **when a companion joins** to change the objective.
+- **Challenge** sets a guardian's HP and normal attack. Every Nth turn replaces the attack with a heavy hit. Set N to zero to disable it. The menu previews the next hit. An opponent's incoming damage uses the encounter settings. The player's move uses the creature's power and elemental matchup.
+- **When guardian defeated** runs after victory. Continue exploring or use **finish adventure** for an ending with an A-button restart.
+
+### Party
+
+- **RPG stat** reports party size, lead HP, turn, opponent HP, catch chance or incoming damage. Battle values are zero outside combat.
+- **Lead companion** returns the active creature. **Starter places after lead** cycles through the starter choices in registration order.
+- Arrows select actions. A confirms. B opens the party on the field or leaves a battle. Switching is free. A fainted companion is replaced automatically if possible. A defeated party recovers at camp.

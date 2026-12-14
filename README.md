@@ -68,11 +68,20 @@ The standalone inventory API is `labsInventory`, avoiding the generic
   The extension does not modify the hosted simulator. Explicitly enabling a
   renderer changes that game's drawing behavior, as it does on the site.
 
-## Examples and validation
+## Classroom examples
+
+All the blocks used below are included in the main Labs extension. Students can work entirely in Blocks. No terminal commands or separate add-ons are needed.
+
+**Creature RPG** includes starter selection, encounter zones, a two-member party, healing, catch chances and turn-based battles. See the [starter example](examples/creature-demo.ts) and [block guide](BLOCKS.md#creature-rpg).
+
 
 [Movement and shooting](examples/facing-demo.ts) and
 [rotating fire points](examples/rotating-fire-demo.ts) are ready to paste into
 JavaScript and convert back to Blocks.
+
+## Developer checks
+
+Only maintainers testing changes to the extension need these commands. Run each line separately from the repository folder.
 
 ```sh
 npm ci --ignore-scripts --omit=optional

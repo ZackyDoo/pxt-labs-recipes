@@ -21,6 +21,7 @@ labs.fixedArcJump(hero,150,600)
  const dependencies=require('../pxt.json').dependencies;
  assert.equal(require('../audit/addons.json').filter(p=>dependencies[p.id]).length,32);
  for(const id of ['pxt-raycasting','arcade-split-screen','arcade-shadowcasting'])assert.ok(dependencies[id]);
+ assert.doesNotMatch(result.outfiles['binary.js'],/function\s+labsRpg_(start|drawAdventure|Adventure_constructor)__/);
  const converted=pxtc.decompiler.decompileToBlocks(info,result.ast.getSourceFile('main.ts'),{snippetMode:false});
  assert.ok(converted.success,JSON.stringify(converted.diagnostics));
  assert.doesNotMatch(converted.outfiles['main.blocks'],/typescript_statement|typescript_expression/);
