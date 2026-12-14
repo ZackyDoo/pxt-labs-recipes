@@ -5,7 +5,7 @@ test('every Labs block has a tooltip, a unique ID and an existing Arcade categor
  assert.ok(result.success,JSON.stringify(result.diagnostics));
  const api=pxtc.getApiInfo(result.ast,options.jres),info=pxtc.getBlocksInfo(api);
  const blocks=info.blocks.filter(b=>(b.attributes.blockId||'').startsWith('labs_'));
- assert.equal(blocks.length,56);
+ assert.equal(blocks.length,60);
  const seen=new Set(),categories=new Set();
  for(const block of blocks){const a=block.attributes;assert.ok(!seen.has(a.blockId),a.blockId);seen.add(a.blockId);
   assert.ok(a.jsDoc?.trim().length>35,block.qName+' needs a useful tooltip');
@@ -18,6 +18,10 @@ test('every Labs block has a tooltip, a unique ID and an existing Arcade categor
 test('inventory, achievements, sight, random and advanced mechanics compile and decompile together',async()=>{
  const {world,calls}=require('./classic-program.cjs');
  const {result,options}=await compileProgram(calls+`
+let maximum=labs.maxHealth(hero)
+let restored=labs.heal(hero,5)
+let chance=labs.catchChance(hero,20)
+let movePower=labs.elementPower(4,LabsElement.Fire,LabsElement.Leaf)
 let bag=labsInventory.create(8)
 let added=labsInventory.add(bag,"coin",img\`5\`,2)
 let count=labsInventory.count(bag,"coin")

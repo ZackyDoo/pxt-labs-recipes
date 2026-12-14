@@ -219,3 +219,10 @@ Change to another tilemap by sliding the old room away. Place the player at the 
 ### scene: spritesFromShapes
 
 Each separate painted shape becomes a sprite of this kind, at its place in the picture. Transparent gaps separate shapes; touching pixels join them. The optional x and y move the whole layout. Invisible shapes can mark platforms, ladders or triggers behind background art. Returns the new sprites.
+
+### Sprites / Combat
+
+- **maximum health** reads the limit from give health.
+- **heal by** restores up to that limit, including from zero, and reports how much was restored. It preserves the damage cooldown.
+- **catch chance** returns zero for a defeated sprite. For a living sprite it rises from the selected base percentage at full health to 100 at one health. Compare a random integer from 1 through 100 with this value using less than or equal.
+- **element power** doubles strong hits and halves weak ones, rounding up. Fire beats leaf, leaf beats water, and water beats fire. Matching elements deal normal damage. Feed the result into damage to apply it.

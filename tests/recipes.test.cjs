@@ -107,3 +107,33 @@ test('Damage respects invulnerability and can resume after the timer', () => {
     assert.equal(r.labs.damage(s, 1, 500), true);
     assert.equal(r.labs.health(s), 1);
 });
+
+test('Healing respects the health cap and cooldown, and catch chance tracks current health',()=>{
+    const {labs, makeSprite}=createRuntime(), s=makeSprite();
+    assert.equal(labs.catchChance(s,30),0);
+    labs.giveHealth(s,11);
+    assert.equal(labs.catchChance(s,20),20);
+    labs.damage(s,5,100);
+    assert.equal(labs.catchChance(s,20),60);
+    assert.equal(labs.heal(s,-1),0);
+    assert.equal(labs.heal(s,10),5);
+    assert.equal(labs.damage(s,1,0),false);
+    assert.equal(labs.maxHealth(s),11);
+    labs.giveHealth(s,11);
+    labs.damage(s,10,0);
+    assert.equal(labs.catchChance(s,0),100);
+    labs.damage(s,1,0);
+    assert.equal(labs.catchChance(s,100),0);
+    assert.equal(labs.heal(s,3),3);
+    assert.equal(labs.catchChance(s,-10),80);
+    assert.equal(labs.catchChance(s,110),100);
+});
+test('Each element has one advantage, one resistance, and one neutral matchup',()=>{
+    const {labs}=createRuntime();
+    for(let i=0;i<3;i++){
+        assert.equal(labs.elementPower(5,i,(i+1)%3),10);
+        assert.equal(labs.elementPower(5,i,(i+2)%3),3);
+        assert.equal(labs.elementPower(5,i,i),5);
+        assert.equal(labs.elementPower(-1,i,i),0);
+    }
+});

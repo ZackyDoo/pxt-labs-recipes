@@ -33,7 +33,7 @@ the toolbox but retained for older projects; use the facing reporter with equals
 
 The toolkit includes sprite platforms and slopes, ladders, fixed and forgiving
 jumps, held tools, melee attacks, grid movement, shape-to-sprite layouts, room
-cameras and transitions, health, inventory, achievements, seeded randomness,
+cameras and transitions, health, capped healing, elemental damage, catch probability, inventory, achievements, seeded randomness,
 and line of sight. See [BLOCKS.md](BLOCKS.md) for the full block reference.
 
 ## Shared libraries and rendering modes

@@ -10,6 +10,15 @@ enum LabsFacing {
     Right
 }
 
+enum LabsElement {
+    //% block="fire"
+    Fire,
+    //% block="leaf"
+    Leaf,
+    //% block="water"
+    Water
+}
+
 enum LabsAnchor {
     //% block="center"
     Center,
@@ -254,6 +263,41 @@ namespace labs {
     //% blockId=labs_health_get block="$sprite health" weight=88 blockNamespace=sprites color="#4B7BEC" group="Combat"
     //% sprite.shadow=variables_get
     export function health(sprite: Sprite): number { return actor(sprite).health; }
+
+    /** Read the health limit last set by give health. Healing and damage leave this limit unchanged. */
+    //% blockId=labs_max_health block="$sprite maximum health" blockNamespace=sprites color="#4B7BEC" group="Combat" weight=87
+    //% sprite.shadow=variables_get
+    export function maxHealth(sprite: Sprite): number { return actor(sprite).maximum; }
+
+    /** Restore up to this many health points, even from zero. Returns the amount restored and keeps the damage cooldown. */
+    //% blockId=labs_heal block="heal $sprite by $amount" blockNamespace=sprites color="#4B7BEC" group="Combat" weight=86 blockSetVariable=restored
+    //% sprite.shadow=variables_get amount.defl=5
+    export function heal(sprite: Sprite, amount: number): number {
+        const a = actor(sprite);
+        const restored = Math.min(a.maximum - a.health, Math.max(0, amount));
+        a.health += restored;
+        return restored;
+    }
+
+    /** Chance from 0 to 100 for a living sprite. Starts at the full-health chance and reaches 100 at one health. Compare with a random roll from 1 to 100 to try a catch. */
+    //% blockId=labs_catch_chance block="catch chance for $sprite at full health $base percent" blockNamespace=sprites color="#4B7BEC" group="Combat" weight=85
+    //% sprite.shadow=variables_get base.defl=20 base.min=0 base.max=100
+    export function catchChance(sprite: Sprite, base: number): number {
+        const a = actor(sprite);
+        if (a.health <= 0) return 0;
+        if (a.health <= 1) return 100;
+        const start = Math.min(100, Math.max(0, Math.floor(base)));
+        return Math.floor(start + (100 - start) * (a.maximum - a.health) / (a.maximum - 1));
+    }
+
+    /** Fire beats leaf, leaf beats water, and water beats fire. Strong hits double damage. Weak hits halve it, rounding up. Matching elements deal normal damage. */
+    //% blockId=labs_element_power block="power $power of $attack against $defense" blockNamespace=sprites color="#4B7BEC" group="Combat" weight=84
+    //% power.defl=4
+    export function elementPower(power: number, attack: LabsElement, defense: LabsElement): number {
+        power = Math.max(0, Math.floor(power));
+        if (attack == defense) return power;
+        return (attack + 1) % 3 == defense ? power * 2 : Math.ceil(power / 2);
+    }
 
     /** Returns whether damage was applied; health reaching zero does not destroy the sprite automatically. */
     //% blockId=labs_damage block="damage $sprite by $amount invulnerable for $milliseconds ms" weight=89 blockNamespace=sprites color="#4B7BEC" group="Combat"
